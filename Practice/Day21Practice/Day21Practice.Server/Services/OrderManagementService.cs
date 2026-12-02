@@ -1,8 +1,10 @@
 using Grpc.Core;
 using CampusStore.Protos;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Day21Practice.Server.Services;
 
+[Authorize]
 public class OrderManagementService : OrderManagement.OrderManagementBase
 {
     private static readonly List<Order> Orders =
@@ -58,6 +60,7 @@ public class OrderManagementService : OrderManagement.OrderManagementBase
         return Task.FromResult(response);
     }
 
+    [Authorize(Policy = "AdminOnly")]
     public override Task<CreateOrderResponse> CreateOrder(
         CreateOrderRequest request, ServerCallContext context)
     {

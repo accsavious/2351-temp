@@ -41,6 +41,7 @@ public class JwtTokenProvider : ITokenProvider
             signingCredentials: credentials);
 
         return Task.FromResult<string?>(
-            new JwtSecurityTokenHandler().WriteToken(token));
+            new JwtSecurityTokenHandler().WriteToken(token)
+            );
     }
 }

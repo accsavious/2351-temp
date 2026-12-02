@@ -1,0 +1,17 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "Day22Practice.Client\\Day22Practice.Client.csproj",
+        "Action": "Start",
+        "DebugTarget": "Day22Practice"
+      },
+      {
+        "Path": "Day22Practice.Server\\Day22Practice.Server.csproj",
+        "Action": "Start",
+        "DebugTarget": "Day22Practice"
+      }
+    ]
+  }
+]

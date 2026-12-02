@@ -1,0 +1,146 @@
+@page "/conflict-resolution"
+@using BYSResults
+@using Day32Demo.Models
+@using Day32Demo.Services
+@inject ProductService ProductSvc
+
+<PageTitle>Conflict Resolution</PageTitle>
+<h2>Conflict Resolution Strategies</h2>
+<p>Load a product, change its price, and click Save. To see a conflict:</p>
+<ol>
+    <li>Open this page in two tabs. Both read the same product and RowVersion.</li>
+    <li>In tab B, enter a price and click Save. Tab B saves and shows "Updated".</li>
+    <li>In tab A, enter a different price. Its copy is now out of date.</li>
+    <li>
+        In tab A, click Save. The save is refused and the page shows both prices. Click
+        Database Wins to keep tab B's price, or Client Wins to overwrite it with yours.
+    </li>
+</ol>
+
+<div class="mb-3">
+    <label>Product ID: <input type="number" @bind="_productId" /></label>
+    <button class="btn btn-secondary ms-2" @onclick="Load">Load</button>
+</div>
+
+@* This tab's copy of the row, including the RowVersion it read *@
+@if (_loaded is not null)
+{
+    <p>
+        Loaded: <strong>@_loaded.Name</strong> — @_loaded.Price.ToString("C")
+        (RowVersion @_loaded.RowVersion.ToString()[..8]…)
+    </p>
+}
+
+<div class="mb-3">
+    <label>New Price: <input type="number" step="0.01" @bind="_newPrice" /></label>
+</div>
+
+@* Save always asks the service to report a conflict; the user picks a strategy only after one *@
+<button class="btn btn-primary" @onclick='() => Save("report")'>Save</button>
+
+@if (_result is not null)
+{
+    @if (_result.IsSuccess && _overwritten is not null)
+    {
+        <div class="alert alert-success mt-3">
+            Overwritten: another user saved @_overwritten.Price.ToString("C") since you loaded.
+            Client Wins replaced it with your @_result.Value!.Price.ToString("C").
+        </div>
+    }
+    else if (_result.IsSuccess)
+    {
+        <div class="alert alert-success mt-3">
+            Updated: @_result.Value!.Name — @_result.Value!.Price.ToString("C")
+        </div>
+    }
+    else
+    {
+        @foreach (var error in _result.Errors)
+        {
+            <div class="alert alert-danger mt-2">
+                <strong>@error.Code:</strong> @error.Message
+            </div>
+        }
+        @if (_staleAfterReport is not null)
+        {
+            <div class="alert alert-warning mt-2">
+                <p>This tab's copy is out of date: another user saved since you loaded.</p>
+                <p>
+                    Database price: <strong>@_staleAfterReport.Price.ToString("C")</strong> ·
+                    Your price: <strong>@_newPrice.ToString("C")</strong>
+                </p>
+                <button class="btn btn-primary me-2" @onclick='() => Save("database-wins")'>Database Wins</button>
+                <button class="btn btn-success" @onclick='() => Save("client-wins")'>Client Wins</button>
+            </div>
+        }
+    }
+}
+
+@code {
+    private int _productId = 1;
+    private decimal _newPrice;
+    // The product as this tab read it; its RowVersion goes back with every save
+    private Product? _loaded;
+    private Result<Product>? _result;
+    // Display only: the other user's copy, when Client Wins replaced it
+    private Product? _overwritten;
+    // Display only: the other user's copy, when Save reported a conflict
+    private Product? _staleAfterReport;
+
+    // Opening the page is the "read": the form starts from the current row
+    protected override async Task OnInitializedAsync() => await ReadProductAsync();
+
+    private async Task Load()
+    {
+        _result = null;
+        _overwritten = null;
+        _staleAfterReport = null;
+        await ReadProductAsync();
+    }
+
+    private async Task ReadProductAsync()
+    {
+        _loaded = await ProductSvc.GetProductAsync(_productId);
+        _newPrice = _loaded?.Price ?? 0;
+    }
+
+    private async Task Save(string strategy)
+    {
+        _overwritten = null;
+        _staleAfterReport = null;
+        if (_loaded is null)
+        {
+            _result = new Result<Product>();
+            _result.AddError(new Error("Not Found", $"Product {_productId} does not exist"));
+            return;
+        }
+
+        // Display only, not part of the pattern: read the row as it is now, so the page can say
+        // whether another user saved since this tab loaded. The save below does not use it.
+        var current = await ProductSvc.GetProductAsync(_loaded.Id);
+        var otherUsersCopy = current is not null && current.RowVersion != _loaded.RowVersion
+            ? current
+            : null;
+
+        // Send the RowVersion this tab read, not whatever the database holds now
+        _result = await ProductSvc.UpdateWithConflictResolutionAsync(
+            _loaded.Id, _newPrice, _loaded.RowVersion, strategy);
+
+        // Display only: name the change Client Wins replaced, or show both prices after a conflict
+        if (_result.IsSuccess && strategy == "client-wins")
+        {
+            _overwritten = otherUsersCopy;
+        }
+        else if (!_result.IsSuccess && strategy == "report")
+        {
+            _staleAfterReport = otherUsersCopy;
+        }
+
+        // Saved, or the database won: this tab's copy is out of date, so read the row again.
+        // After a reported conflict, keep the old copy so the user can pick Client Wins or Database Wins.
+        if (_result.IsSuccess || strategy == "database-wins")
+        {
+            await ReadProductAsync();
+        }
+    }
+}

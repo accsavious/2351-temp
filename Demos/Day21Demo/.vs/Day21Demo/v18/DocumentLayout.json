@@ -1,7 +1,17 @@
 {
   "Version": 1,
+<<<<<<< HEAD
   "WorkspaceRootPath": "C:\\Users\\Sean\\Documents\\School\\Nait2026Fall\\SDEV2351\\2351-temp\\Demos\\Day21Demo\\",
   "Documents": [],
+=======
+  "WorkspaceRootPath": "C:\\Users\\Sean\\Documents\\2026FallNait\\SDEV 2351\\2351-temp\\Demos\\Day21Demo\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{73CE2195-446F-471C-B645-B8CD1C67CC16}|Day21Demo.Server\\Day21Demo.Server.csproj|c:\\users\\sean\\documents\\2026fallnait\\sdev 2351\\2351-temp\\demos\\day21demo\\day21demo.server\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{73CE2195-446F-471C-B645-B8CD1C67CC16}|Day21Demo.Server\\Day21Demo.Server.csproj|solutionrelative:day21demo.server\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+>>>>>>> 11af2c13acea1c1de37ec78c106f95196ea7bbfc
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -13,11 +23,8 @@
           "Children": [
             {
               "$type": "Bookmark",
-              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
-            },
-            {
-              "$type": "Bookmark",
               "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+<<<<<<< HEAD
             },
             {
               "$type": "Bookmark",
@@ -30,6 +37,27 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{e1b7d1f8-9b3c-49b1-8f4f-bfc63a88835d}"
+=======
+            }
+          ]
+        },
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Sean\\Documents\\2026FallNait\\SDEV 2351\\2351-temp\\Demos\\Day21Demo\\Day21Demo.Server\\Program.cs",
+              "RelativeDocumentMoniker": "Day21Demo.Server\\Program.cs",
+              "ToolTip": "C:\\Users\\Sean\\Documents\\2026FallNait\\SDEV 2351\\2351-temp\\Demos\\Day21Demo\\Day21Demo.Server\\Program.cs",
+              "RelativeToolTip": "Day21Demo.Server\\Program.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAADEAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-28T14:19:01.208Z",
+              "EditorCaption": ""
+>>>>>>> 11af2c13acea1c1de37ec78c106f95196ea7bbfc
             }
           ]
         }

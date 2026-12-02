@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "82iGMxkuhpE=",
+  "dgSpecHash": "FRdFV3q7hh8=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Sean\\Documents\\School\\Nait2026Fall\\SDEV2351\\2351-temp\\Demos\\Day19Demo\\Day19Demo.csproj",
+  "projectFilePath": "C:\\Users\\Sean\\Documents\\2026FallNait\\SDEV 2351\\2351-temp\\Demos\\Day19Demo\\Day19Demo.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Sean\\.nuget\\packages\\google.protobuf\\3.35.1\\google.protobuf.3.35.1.nupkg.sha512",
     "C:\\Users\\Sean\\.nuget\\packages\\grpc.aspnetcore\\2.70.0\\grpc.aspnetcore.2.70.0.nupkg.sha512",
